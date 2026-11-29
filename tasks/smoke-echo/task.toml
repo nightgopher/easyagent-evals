@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[task]
+name = "nightgopher/smoke-echo"
+authors = [{ name = "Weijian Huang" }]
+description = "冒烟任务：创建标记文件并写入精确内容，验证 adapter 端到端通路"
+
+[metadata]
+category = "smoke"
+tags = ["easyagent-evals", "smoke"]
+
+[verifier]
+environment_mode = "shared"
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+cpus = 1
+memory_mb = 2048
