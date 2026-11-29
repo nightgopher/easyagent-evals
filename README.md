@@ -55,9 +55,17 @@ runner/run_smoke.sh
 
 ## 状态
 
-- [x] P1-a adapter + 冒烟任务
+- [x] P1-a adapter + 冒烟任务（2026-11-29 通过：reward 1.0，26s，coding 链经本地网关）
 - [ ] P1-b Terminal-Bench 子集（20-30 任务）基线
 - [ ] P1-c 多 harness 对比（claude-code / codex）
 - [ ] P2 L1 Go 行为回归（easyagent 主仓库）
 - [ ] P3 特性任务集（压缩 / 权限 / 技能）
 - [ ] P4 周期对比 + 趋势
+
+## 已知环境限制
+
+- 本机 docker hub 直连被墙（`auth.docker.io` RST）：冒烟任务 Dockerfile 已改用
+  daocloud 镜像源 + aliyun apt 源；跑 Terminal-Bench 官方任务集前需要 daemon 级
+  registry mirror 或代理（涉及 OrbStack 配置与容器重启，待拍板）。
+- 网关 `glm-5.3` 直连模型当前上游不可用（coding 链 fallback 正常顶住）；冒烟用
+  `coding` 别名。P1 基线模型选型前先核实上游健康度。

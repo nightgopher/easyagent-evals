@@ -117,7 +117,9 @@ class EasyAgent(BaseAgent):
         context: AgentContext,
     ) -> None:
         timeout_sec = int(os.environ.get("EASYAGENT_EVAL_TIMEOUT_SEC", DEFAULT_TIMEOUT_SEC))
-        command = f"{BINARY_PATH} --config {CONFIG_PATH} run -p {shlex.quote(instruction)}"
+        # 注意：easyagent 的 flag 解析遇位置参数即止，`run` 子命令必须排最前或省略；
+        # `-p` 出现时自动选中 run 模式（见 easyagent cmd/main.go modeForSubcommand）。
+        command = f"{BINARY_PATH} --config {CONFIG_PATH} -p {shlex.quote(instruction)}"
         try:
             result = await environment.exec(command, timeout_sec=timeout_sec)
         except Exception as exc:  # timeout / transport error：留档后继续走 verifier

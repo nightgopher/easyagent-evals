@@ -29,4 +29,4 @@ exec uv run harbor run \
     --agent easyagent_adapter.adapter:EasyAgent \
     --model "openai/${EASYAGENT_EVAL_MODEL}" \
     --n-concurrent 1 \
-    --output-dir "results/smoke-${STAMP}"
+    --jobs-dir "results/smoke-${STAMP}"

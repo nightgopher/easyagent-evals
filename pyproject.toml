@@ -2,7 +2,7 @@
 name = "easyagent-evals"
 version = "0.1.0"
 description = "EasyAgent 评测体系：Harbor adapter + Terminal-Bench 对比 + EasyAgent 特性任务集（nightgopher/easyagent#198）"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
     "harbor>=0.27.0,<0.28",
 ]
