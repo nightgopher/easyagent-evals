@@ -21,12 +21,17 @@ results/                 trial 输出落盘（趋势汇总在 P4 接入）
 ## 快速开始（冒烟）
 
 ```bash
+cp .env.local.example .env.local   # 填入你的 API key 或网关 env 路径（gitignored）
+
 # 1. 构建被测二进制（从 easyagent origin/main 干净 worktree 交叉编译）
 scripts/build-agent-binary.sh arm64          # Apple Silicon docker；x86 评测机用 amd64
 
-# 2. 跑冒烟任务（默认指向本机 easygateway 的 glm-5.3）
+# 2. 跑冒烟任务
 runner/run_smoke.sh
 ```
+
+adapter 只要求一个 OpenAI 兼容端点（`EASYAGENT_EVAL_BASE_URL`），不绑定任何特定网关；
+本仓库作者用自托管网关方便对齐三个 harness 的模型通道，你用任意 OpenAI 兼容服务均可。
 
 结果在 `results/smoke-<时间戳>/`，reward 见各 trial 的 verifier 输出。
 
