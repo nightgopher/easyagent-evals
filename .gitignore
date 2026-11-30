@@ -4,4 +4,5 @@ __pycache__/
 bin/
 results/*
 !results/.gitkeep
+datasets/terminal-bench/full/
 .DS_Store

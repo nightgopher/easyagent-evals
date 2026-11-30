@@ -14,7 +14,7 @@ fi
 
 export EASYAGENT_EVAL_API_KEY="$(grep '^LITELLM_MASTER_KEY=' "$GW_ENV" | cut -d= -f2- | tr -d '"')"
 export EASYAGENT_EVAL_BASE_URL="${EASYAGENT_EVAL_BASE_URL:-http://host.docker.internal:4001/v1}"
-export EASYAGENT_EVAL_MODEL="${EASYAGENT_EVAL_MODEL:-glm-5.3}"
+export EASYAGENT_EVAL_MODEL="${EASYAGENT_EVAL_MODEL:-easycode/glm-5.3-flash}"
 export EASYAGENT_EVAL_BIN="${EASYAGENT_EVAL_BIN:-$REPO_ROOT/bin/easyagent-linux-arm64}"
 
 if [ ! -x "$EASYAGENT_EVAL_BIN" ]; then
