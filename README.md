@@ -21,7 +21,7 @@ results/                 trial 输出落盘（趋势汇总在 P4 接入）
 ## 快速开始（冒烟）
 
 ```bash
-cp .env.local.example .env.local   # 填入你的 API key 或网关 env 路径（gitignored）
+cp .env.local.example .env.local   # 填写下方三项，文件已被 Git 忽略
 
 # 1. 构建被测二进制（从 easyagent origin/main 干净 worktree 交叉编译）
 scripts/build-agent-binary.sh arm64          # Apple Silicon docker；x86 评测机用 amd64
@@ -30,8 +30,15 @@ scripts/build-agent-binary.sh arm64          # Apple Silicon docker；x86 评测
 runner/run_smoke.sh
 ```
 
-adapter 只要求一个 OpenAI 兼容端点（`EASYAGENT_EVAL_BASE_URL`），不绑定任何特定网关；
-本仓库作者用自托管网关方便对齐三个 harness 的模型通道，你用任意 OpenAI 兼容服务均可。
+运行前，在 `.env.local` 里显式指定三个值。用自己的模型服务信息替换示例值。
+
+```dotenv
+EASYAGENT_EVAL_BASE_URL=https://api.example.com/v1
+EASYAGENT_EVAL_MODEL=your-model-id
+EASYAGENT_EVAL_API_KEY=your-evaluation-key
+```
+
+地址必须能从评测容器访问。容器里的 `localhost` 指向容器自身。若服务运行在宿主机，Docker Desktop 可使用 `host.docker.internal` 和实际端口。使用带命名空间的模型时，保留完整模型 ID。建议先执行冒烟测试，核对实际模型和结果，再开始批量评测。
 
 结果在 `results/smoke-<时间戳>/`，reward 见各 trial 的 verifier 输出。
 
@@ -41,9 +48,9 @@ adapter 只要求一个 OpenAI 兼容端点（`EASYAGENT_EVAL_BASE_URL`），不
 |---|---|---|
 | `EASYAGENT_EVAL_BIN` | 本地 linux easyagent 二进制路径（upload 进容器） | 必填（或用 RELEASE_URL） |
 | `EASYAGENT_EVAL_RELEASE_URL` | 二进制下载 URL（未设 BIN 时的安装方式） | — |
-| `EASYAGENT_EVAL_BASE_URL` | 模型端点（OpenAI 兼容） | `http://host.docker.internal:4001/v1` |
+| `EASYAGENT_EVAL_BASE_URL` | 模型端点（OpenAI 兼容） | 请显式设置 |
 | `EASYAGENT_EVAL_API_KEY` | 端点鉴权 key | 必填 |
-| `EASYAGENT_EVAL_MODEL` | 模型名 | harbor `--model` 去 provider 前缀 |
+| `EASYAGENT_EVAL_MODEL` | 模型名 | 脚本请显式设置，直接用 Harbor 时可从 `--model` 解析 |
 | `EASYAGENT_EVAL_MAX_TURNS` | easyagent `max_turns` | 100 |
 | `EASYAGENT_EVAL_TIMEOUT_SEC` | 单任务 agent 超时 | 1800 |
 

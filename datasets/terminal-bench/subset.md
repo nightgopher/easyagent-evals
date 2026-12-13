@@ -19,9 +19,7 @@
 
 ## 基线模型
 
-glm-5.3-flash（经 easygateway，2026-11-29 用户拍板）。注意网关直连别名
-`glm-5.3-flash` 可能熔断，runner 默认用活别名 `easycode/glm-5.3-flash`；
-对比阶段（P1-c）claude-code 走智谱 Anthropic 兼容端点同一模型，跑前探活。
+历史基线使用 `glm-5.3-flash`。复测请显式指定当前服务的完整模型 ID，记录服务、模型与评测日期。跨工具对比前先确认实际使用的模型一致。
 
 ## 运行
 
