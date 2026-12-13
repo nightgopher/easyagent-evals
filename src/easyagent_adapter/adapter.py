@@ -9,7 +9,7 @@ setup 阶段把 easyagent 单二进制 + 评测配置送进容器，run 阶段�
 
 - ``EASYAGENT_EVAL_BIN``      本地 linux easyagent 二进制路径（upload 进容器）
 - ``EASYAGENT_EVAL_RELEASE_URL`` 二进制下载 URL（未设 BIN 时的安装方式）
-- ``EASYAGENT_EVAL_BASE_URL`` 模型端点（OpenAI 兼容），默认 http://host.docker.internal:4001/v1
+- ``EASYAGENT_EVAL_BASE_URL`` 模型端点（OpenAI 兼容），必填
 - ``EASYAGENT_EVAL_API_KEY``  端点鉴权 key（必填）
 - ``EASYAGENT_EVAL_MODEL``    模型名；未设时取 harbor ``--model`` 去掉 provider 前缀
 - ``EASYAGENT_EVAL_MAX_TURNS``    easyagent max_turns，默认 100
@@ -28,7 +28,6 @@ from harbor.models.agent.context import AgentContext
 CONFIG_PATH = "$HOME/.easyagent/eval.yaml"
 BINARY_PATH = "/usr/local/bin/easyagent"
 
-DEFAULT_BASE_URL = "http://host.docker.internal:4001/v1"
 DEFAULT_MAX_TURNS = "100"
 DEFAULT_TIMEOUT_SEC = "1800"
 
@@ -87,13 +86,17 @@ class EasyAgent(BaseAgent):
             return explicit
         if self.model_name and "/" in self.model_name:
             return self.model_name.split("/", 1)[1]
-        return self.model_name or "glm-5.3"
+        if not self.model_name:
+            raise ValueError("EASYAGENT_EVAL_MODEL or Harbor --model is required")
+        return self.model_name
 
     async def _write_config(self, environment) -> None:
         api_key = os.environ.get("EASYAGENT_EVAL_API_KEY")
         if not api_key:
             raise ValueError("EASYAGENT_EVAL_API_KEY is required for model access")
-        base_url = os.environ.get("EASYAGENT_EVAL_BASE_URL", DEFAULT_BASE_URL)
+        base_url = os.environ.get("EASYAGENT_EVAL_BASE_URL", "").strip()
+        if not base_url:
+            raise ValueError("EASYAGENT_EVAL_BASE_URL is required for model access")
         max_turns = os.environ.get("EASYAGENT_EVAL_MAX_TURNS", DEFAULT_MAX_TURNS)
         config = (
             f"provider: openai\n"
